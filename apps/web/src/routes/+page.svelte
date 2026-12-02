@@ -43,13 +43,19 @@
     </div>
   </section>
 
-  <div class="home-visual-stage my-10 mb-16" aria-hidden="true">
-    <div class="pixel-sprite-card"><img src="/assets/images/chara_clean.webp" alt="Chara" width="40" height="40" class="pixel-art" loading="lazy"></div>
-    <div class="pixel-sprite-card"><img src="/assets/images/clover.webp" alt="Clover" width="40" height="40" class="pixel-art" loading="lazy"></div>
-    <div class="pixel-sprite-card"><img src="/assets/images/flowey_sprite.webp" alt="Flowey" width="40" height="40" class="pixel-art" loading="lazy"></div>
-    <div class="pixel-sprite-card"><img src="/assets/images/Toriel_sprite.webp" alt="Toriel" width="40" height="40" class="pixel-art" loading="lazy"></div>
-    <div class="pixel-sprite-card"><img src="/assets/images/Papyrus_overworld.webp" alt="Papyrus" width="40" height="40" class="pixel-art" loading="lazy"></div>
-    <div class="pixel-sprite-card"><img src="/assets/images/uty_icon_crisp.webp" alt="Undertale Yellow" width="40" height="40" class="pixel-art" loading="lazy"></div>
+  <div class="flex justify-center items-center gap-5.5 my-10 mb-16 flex-wrap max-w-[900px] mx-auto" aria-hidden="true">
+    {#each [
+      { src: '/assets/images/chara_clean.webp', alt: 'Chara', tilt: '-rotate-3' },
+      { src: '/assets/images/clover.webp', alt: 'Clover', tilt: 'rotate-2' },
+      { src: '/assets/images/flowey_sprite.webp', alt: 'Flowey', tilt: '-rotate-2' },
+      { src: '/assets/images/Toriel_sprite.webp', alt: 'Toriel', tilt: 'rotate-3' },
+      { src: '/assets/images/Papyrus_overworld.webp', alt: 'Papyrus', tilt: '-rotate-2' },
+      { src: '/assets/images/uty_icon_crisp.webp', alt: 'Undertale Yellow', tilt: 'rotate-2' },
+    ] as tile}
+      <div class="w-20 h-20 bg-[#111116] border border-[#282834] rounded-[10px] flex items-center justify-center p-2.5 overflow-hidden transition duration-200 {tile.tilt} hover:rotate-0 hover:-translate-y-1.5 hover:bg-[#181822] hover:border-white hover:shadow-[0_10px_24px_rgba(0,0,0,0.6)]">
+        <img src={tile.src} alt={tile.alt} width="46" height="46" class="max-w-full max-h-full object-contain pixel-art pointer-events-none select-none" loading="lazy">
+      </div>
+    {/each}
   </div>
 
   <section class="mb-18" id="games-selection">
