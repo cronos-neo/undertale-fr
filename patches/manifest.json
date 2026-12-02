@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "generated_at": "2026-12-02",
+  "patch_format": "xdelta3",
+  "entries": [
+    "registry/ut.json",
+    "registry/uty.json",
+    "registry/ry.json",
+    "registry/dr.json"
+  ]
+}

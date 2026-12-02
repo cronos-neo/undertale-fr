@@ -1,0 +1,19 @@
+{
+  "id": "dr-fr",
+  "name": "DELTARUNE (Ch. 1 & 2)",
+  "version": "2.0.0",
+  "author": "Team Deltarune FR",
+  "date": "2026-10-21",
+  "format": "zip",
+  "requires": "DELTARUNE Demo / Chapitres 1 & 2",
+  "includes": [
+    "Archive officielle des chapitres 1 & 2 en français"
+  ],
+  "artifacts": {
+    "archive": {
+      "filename": "deltarune-fr-demo.zip",
+      "size": 7483181,
+      "sha256": "cadfed5cef71f90bf5f182b0df1a28c6d04ada55043ca06e34788c042fa6dc7b"
+    }
+  }
+}

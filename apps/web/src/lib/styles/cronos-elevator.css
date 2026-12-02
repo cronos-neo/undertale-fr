@@ -1,0 +1,372 @@
+.celev-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 0 10px;
+  background: #000000;
+  color: #ffffff;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  font-family: 'DTM-Mono', 'Determination Mono', monospace;
+}
+.celev-fullscreen.open { display: flex; opacity: 1; }
+
+.celev-hud {
+  width: min(680px, 95vw);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  z-index: 20;
+  flex-shrink: 0;
+  font-family: 'DTM-Sans', 'Determination Sans', sans-serif;
+}
+.celev-hud-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.celev-hud-right { display: flex; justify-content: flex-end; align-items: center; gap: 6px; }
+
+.celev-icon-btn {
+  background: #000000;
+  border: 2px solid rgba(255, 255, 255, 0.72);
+  color: #ffffff;
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.celev-icon-btn:hover { border-color: #facc15; color: #facc15; }
+.celev-icon-btn.muted { border-color: #f87171; color: #f87171; }
+
+.celev-track-name {
+  font-family: 'DTM-Mono', 'Determination Mono', monospace;
+  font-size: 0.84rem;
+  color: #cbd5e1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.celev-hud-btn {
+  background: #000000;
+  border: 2px solid rgba(255, 255, 255, 0.72);
+  color: #ffffff;
+  padding: 4px 10px;
+  font-family: 'DTM-Sans', 'Determination Sans', sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
+}
+.celev-hud-btn:hover { border-color: #facc15; color: #facc15; }
+.celev-next-btn { border-color: #facc15; color: #fde047; }
+.celev-exit-btn:hover { border-color: #f87171; color: #f87171; }
+
+.celev-stage {
+  position: relative;
+  width: min(680px, 95vw);
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000000;
+}
+.celev-canvas-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000000;
+  overflow: hidden;
+}
+.celev-main-canvas {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  display: block;
+  touch-action: none;
+}
+
+.celev-console {
+  width: min(680px, 95vw);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-shrink: 0;
+  z-index: 20;
+}
+.celev-ut-box {
+  position: relative;
+  width: 100%;
+  height: 148px;
+  background: #000000;
+  border: 4px solid #ffffff;
+  padding: 14px 18px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 16px;
+  cursor: pointer;
+  overflow: hidden !important;
+  box-sizing: border-box;
+}
+.celev-ut-box.menu-mode { cursor: default; }
+
+.celev-portrait-slot {
+  width: 82px;
+  height: 82px;
+  flex-shrink: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  background: #000000;
+}
+.celev-portrait-slot.visible { display: flex; }
+.celev-portrait-img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+.celev-portrait-img.talking { animation: celev-talk-bob 0.18s steps(2) infinite; }
+@keyframes celev-talk-bob {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-2px); }
+}
+
+.celev-box-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  overflow: hidden;
+}
+.celev-dialogue-text {
+  margin: 0;
+  width: 100%;
+  font-family: 'DTM-Mono', 'Determination Mono', monospace;
+  font-size: clamp(0.98rem, 1.85vw, 1.18rem);
+  line-height: 1.4;
+  letter-spacing: 0.015em;
+  color: #ffffff;
+  white-space: pre-wrap;
+  word-break: break-word;
+  text-align: left;
+}
+.celev-dialogue-text.speaker-papyrus {
+  font-family: 'Papyrus Undertale', 'Papyrus', fantasy !important;
+  color: #ffffff !important;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  font-size: clamp(1.04rem, 1.9vw, 1.24rem);
+  line-height: 1.32;
+  text-transform: uppercase;
+  -webkit-font-smoothing: none;
+}
+.celev-dialogue-text.speaker-sans {
+  font-family: 'Comic Sans Undertale', 'Comic Sans MS', 'Chalkboard SE', sans-serif !important;
+  color: #ffffff !important;
+  font-weight: 400;
+  letter-spacing: 0.015em;
+  font-size: clamp(1.04rem, 1.85vw, 1.24rem);
+  line-height: 1.32;
+  -webkit-font-smoothing: none;
+  text-shadow: 1px 1px 0 #000000;
+}
+.celev-dialogue-text.speaker-alert { color: #f87171; }
+
+.celev-advance-hint {
+  position: absolute;
+  right: 12px;
+  bottom: 6px;
+  font-family: 'DTM-Sans', 'Determination Sans', sans-serif;
+  font-size: 0.8rem;
+  color: #facc15;
+  opacity: 0;
+  pointer-events: none;
+  animation: celev-blink 0.9s steps(2) infinite;
+}
+.celev-advance-hint.visible { opacity: 1; }
+@keyframes celev-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0.25; }
+}
+
+.celev-menu-header {
+  font-family: 'DTM-Mono', 'Determination Mono', monospace;
+  font-size: 0.92rem;
+  color: #f8fafc;
+  margin-bottom: 8px;
+  line-height: 1.24;
+  text-align: left;
+  width: 100%;
+}
+.celev-choice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 14px;
+  width: 100%;
+  align-content: start;
+}
+.celev-choice-grid.cols-1 { grid-template-columns: 1fr; gap: 6px; }
+.celev-choice-grid.dest-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 8px; }
+.celev-choice-grid.dest-grid .celev-choice-btn {
+  font-size: clamp(0.7rem, 1.25vw, 0.8rem);
+  line-height: 1.15;
+  padding: 1px 2px;
+  gap: 5px;
+}
+.celev-choice-grid.dest-grid .celev-choice-heart { width: 11px; height: 11px; }
+.celev-dest-badge { margin-left: auto; font-size: 0.65rem; color: #94a3b8; flex-shrink: 0; }
+.celev-dest-badge.visited { color: #facc15; }
+.celev-ut-box.dest-mode { padding: 9px 14px; }
+.celev-ut-box.dest-mode .celev-menu-header { font-size: 0.78rem; margin-bottom: 4px; }
+
+.celev-choice-btn {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-family: 'DTM-Mono', 'Determination Mono', monospace;
+  font-size: clamp(0.88rem, 1.68vw, 1.04rem);
+  text-align: left;
+  padding: 2px 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  line-height: 1.24;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.celev-choice-btn .celev-choice-heart { width: 16px; height: 16px; image-rendering: pixelated; opacity: 0; flex-shrink: 0; }
+.celev-choice-btn.selected, .celev-choice-btn:hover { color: #facc15; }
+.celev-choice-btn.selected .celev-choice-heart, .celev-choice-btn:hover .celev-choice-heart { opacity: 1; }
+.celev-choice-btn.spare-ready { color: #facc15; }
+
+.celev-status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 2px;
+  font-family: 'DTM-Sans', 'Determination Sans', sans-serif;
+  font-size: clamp(1rem, 2.1vw, 1.22rem);
+  letter-spacing: 0.06em;
+  flex-wrap: wrap;
+}
+.celev-stats-left { display: flex; align-items: center; gap: 16px; }
+.celev-player-name, .celev-player-lv { color: #ffffff; }
+.celev-hp-group { display: flex; align-items: center; gap: 8px; }
+.celev-hp-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px 6px;
+  border: 2px solid #ffffff;
+  background: #000000;
+  color: #ffffff;
+  font-size: 0.82em;
+  line-height: 1.05;
+}
+.celev-hp-track {
+  width: 78px;
+  height: 20px;
+  background: #ef4444;
+  border: 2px solid #000000;
+  outline: 2px solid rgba(255, 255, 255, 0.35);
+  overflow: hidden;
+}
+.celev-hp-fill { height: 100%; width: 100%; background: #facc15; transition: width 0.2s ease; }
+.celev-hp-numbers { color: #ffffff; min-width: 64px; font-variant-numeric: tabular-nums; }
+
+.celev-act-meter { display: flex; align-items: center; gap: 8px; margin-left: auto; opacity: 0; transition: opacity 0.2s ease; }
+.celev-act-meter.visible { opacity: 1; }
+.celev-act-meter-label { font-size: 0.85rem; color: #93c5fd; text-transform: uppercase; }
+.celev-act-meter-track { width: 88px; height: 13px; background: #0f172a; border: 2px solid #ffffff; overflow: hidden; }
+.celev-act-meter-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #38bdf8, #f472b6); transition: width 0.25s ease; }
+.celev-act-meter-val { font-size: 0.88rem; color: #fde047; min-width: 46px; text-align: right; }
+
+.celev-cmd-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  justify-items: center;
+}
+.celev-cmd-btn {
+  position: relative;
+  width: 100%;
+  max-width: 162px;
+  background: #000000;
+  border: none;
+  padding: 0;
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: filter 0.12s ease, opacity 0.15s ease;
+}
+.celev-cmd-btn img.celev-cmd-sprite { width: 100%; max-width: 162px; height: auto; image-rendering: pixelated; image-rendering: crisp-edges; display: block; }
+.celev-cmd-btn .celev-cmd-heart {
+  position: absolute;
+  left: 11%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: clamp(11px, 11%, 15px);
+  height: auto;
+  aspect-ratio: 1 / 1;
+  image-rendering: pixelated;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.08s ease;
+  z-index: 2;
+}
+.celev-cmd-btn.active-cmd .celev-cmd-heart,
+.celev-cmd-btn:hover:not(:disabled) .celev-cmd-heart,
+.celev-cmd-btn:focus-visible:not(:disabled) .celev-cmd-heart { opacity: 1; }
+.celev-cmd-btn:hover:not(:disabled) { filter: brightness(1.12); }
+.celev-cmd-btn:disabled { opacity: 0.35; cursor: not-allowed; filter: grayscale(0.45); }
+.celev-cmd-btn.spare-glow img.celev-cmd-sprite { filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.9)); }
+
+@media (max-width: 720px) {
+  .celev-hud { gap: 6px; }
+  .celev-track-name { max-width: 140px; font-size: 0.72rem; }
+  .celev-hud-btn { font-size: 0.72rem; padding: 3px 7px; }
+  .celev-ut-box { height: 132px; padding: 8px 11px; border-width: 3px; gap: 10px; }
+  .celev-portrait-slot { width: 56px; height: 56px; }
+  .celev-portrait-img { width: 54px; height: 54px; }
+  .celev-dialogue-text { font-size: 0.9rem; line-height: 1.25; }
+  .celev-choice-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px 8px; }
+  .celev-status-bar { font-size: 0.88rem; gap: 6px; }
+  .celev-stats-left { gap: 10px; }
+  .celev-hp-track { width: 54px; height: 16px; }
+  .celev-cmd-row { gap: 6px; }
+  .celev-cmd-btn .celev-cmd-heart { width: 12px; height: 12px; left: 8%; }
+}

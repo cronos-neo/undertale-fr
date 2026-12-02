@@ -1,0 +1,36 @@
+# Node / SvelteKit
+node_modules/
+.svelte-kit/
+build/
+.pnpm-store/
+
+# Environnements locaux & données runtime
+.env
+.env.*
+!.env.example
+apps/studio/content/
+apps/studio/*.db
+apps/studio/*.sqlite*
+
+# Rust / Cargo
+target/
+**/*.rs.bk
+*.dl_part
+*.xdelta_tmp
+*.bps_tmp
+
+# Archives, binaires & artefacts lourds
+apps/web/static/downloads/
+*.exe
+*.zip
+*.xdelta
+*.bps
+*.bundle
+Undertale-Trilogy-Patcher
+Undertale-FR-Patcher
+
+# OS & Éditeurs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

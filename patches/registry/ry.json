@@ -1,0 +1,46 @@
+{
+  "id": "ry-fr",
+  "name": "Undertale Red & Yellow",
+  "version": "2.1.4",
+  "author": "Cronos & Anthan",
+  "date": "2026-09-06",
+  "format": "xdelta3",
+  "requires": "Undertale Red & Yellow v2.1.4, Undertale Steam v1.08 ou Pack Complet Autonome FR",
+  "includes": [
+    "Traduction FR complète avec dialogues Chara & Clover",
+    "Sprites, polices HD et bande-son étendue (ry-assets.zip)",
+    "Support Linux natif x64 sans Wine (runner)"
+  ],
+  "artifacts": {
+    "windows_patch": {
+      "filename": "ry-fr-v2.2.0.xdelta",
+      "size": 12638367,
+      "sha256": "d1d9213945d3538a202028b1adfe9d7aca832a739d05b099686b5ce055d9fdc8"
+    },
+    "windows_vanilla_patch": {
+      "filename": "ry-fr-vanilla-v2.2.0.xdelta",
+      "size": 38109299,
+      "sha256": "12f3c70f5cfd5976a64c576405bbf3a7a9329a460bf78bc2755314381ec848d1"
+    },
+    "windows_update_old_fr": {
+      "filename": "ry-fr-update-from-old-v2.2.0.xdelta",
+      "size": 26313209,
+      "sha256": "6e0edaf0faf2214676dd0dd59eaa00adbfdd0b194b6d54468483066dcce6da4d"
+    },
+    "linux_patch": {
+      "filename": "ry-fr-linux-v2.1.4.xdelta",
+      "size": 12202973,
+      "sha256": "02387e5fdd1a5b53d219c7bbadeaf40603d68181a12452257cb0f1b6b67a97e8"
+    },
+    "assets_bundle": {
+      "filename": "ry-assets.zip",
+      "size": 130956801,
+      "sha256": "ffb2239f043344a310d42a1bb5589c15c99d42374475526ec63987a0750a5dcd"
+    },
+    "linux_runner": {
+      "filename": "runner",
+      "size": 5254272,
+      "sha256": "cca9b7a85a55c1b8cfa1e7ea5e7ed2b7468627464424f178e15b05df919045f0"
+    }
+  }
+}

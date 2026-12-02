@@ -1,0 +1,59 @@
+{
+  "projects": {
+    "ut-fr": {
+      "version": "1.8.0",
+      "name": "Undertale",
+      "author": "Team Undertale FR",
+      "patch_url": "https://undertale-fr.cronos.build/downloads/UT_FR_win_V1.8.zip",
+      "patch_linux_url": "https://undertale-fr.cronos.build/downloads/UT_FR_lin_V1.8.zip",
+      "date": "2023-02-26",
+      "changelog": "Traduction non officielle d'Undertale v1.08 récupérée d'après le travail de la Team Undertale-FR (Steam Windows & Linux, format xdelta3)."
+    },
+    "uty-fr": {
+      "version": "0.5.0",
+      "name": "Undertale Yellow",
+      "author": "Arvix & Team UTY FR",
+      "patch_url": "https://undertale-fr.cronos.build/downloads/uty-fr-v0.5.0.xdelta",
+      "repack_url": "https://undertale-fr.cronos.build/downloads/Undertale.Yellow.v1_1PatchFr.zip",
+      "date": "2026-07-12",
+      "changelog": "Patch officiel de traduction française d'Undertale Yellow par Arvix.",
+      "patch": {
+        "filename": "uty-fr-v0.5.0.xdelta",
+        "sha256": "c227defe6d78994e3f1b9323a0c462a91906049bbf381930ca6964eeda23dfa3",
+        "size": 56653766
+      }
+    },
+    "ry-fr": {
+      "version": "2.1.4",
+      "name": "Undertale Red & Yellow",
+      "author": "Cronos & Anthan",
+      "patch_url": "https://undertale-fr.cronos.build/downloads/ry-fr-v2.2.0.xdelta",
+      "patch_vanilla_url": "https://undertale-fr.cronos.build/downloads/ry-fr-vanilla-v2.2.0.xdelta",
+      "patch_linux_url": "https://undertale-fr.cronos.build/downloads/ry-fr-linux-v2.1.4.xdelta",
+      "repack_url": "https://undertale-fr.cronos.build/downloads/Undertale.Red.and.Yellow.v2.1.4.FR.Windows.zip",
+      "repack_linux_url": "https://undertale-fr.cronos.build/downloads/Undertale.Red.and.Yellow.v2.1.4.FR.Linux.zip",
+      "assets_url": "https://undertale-fr.cronos.build/downloads/ry-assets.zip",
+      "date": "2026-09-06",
+      "changelog": "Patch officiel Undertale Red & Yellow v2.1.4 FR (Windows & Linux). Fusion non-destructive, polices HD, sprites et musiques.",
+      "patch": {
+        "filename": "ry-fr-v2.2.0.xdelta",
+        "sha256": "d1d9213945d3538a202028b1adfe9d7aca832a739d05b099686b5ce055d9fdc8",
+        "size": 12638367
+      },
+      "patch_linux": {
+        "filename": "ry-fr-linux-v2.1.4.xdelta",
+        "sha256": "02387e5fdd1a5b53d219c7bbadeaf40603d68181a12452257cb0f1b6b67a97e8",
+        "size": 12202973
+      }
+    },
+    "dr-fr": {
+      "version": "2.0.0",
+      "name": "DELTARUNE",
+      "author": "Team Deltarune FR",
+      "patch_url": "https://undertale-fr.cronos.build/downloads/deltarune-fr-demo.zip",
+      "patch_linux_url": "https://undertale-fr.cronos.build/downloads/deltarune-fr-demo.zip",
+      "date": "2026-10-21",
+      "changelog": "Patch officiel de traduction française de DELTARUNE (Chapitres 1 & 2) par l'équipe DELTARUNE FR."
+    }
+  }
+}

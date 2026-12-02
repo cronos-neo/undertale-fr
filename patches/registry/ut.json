@@ -1,0 +1,36 @@
+{
+  "id": "ut-fr",
+  "name": "Undertale",
+  "version": "1.8.0",
+  "author": "Team Undertale-FR (traduction communautaire récupérée)",
+  "date": "2023-02-26",
+  "format": "xdelta3+zip",
+  "requires": "Undertale Steam v1.08 (data.win CRC32 d3d27c56 / game.unx CRC32 0e050ab3)",
+  "includes": [
+    "Traduction intégrale des dialogues, menus, combats et crédits",
+    "Audio localisé (mus_ohyes.ogg)"
+  ],
+  "artifacts": {
+    "windows_zip": {
+      "filename": "UT_FR_win_V1.8.zip",
+      "size": 4097651,
+      "sha256": "b76c3b8d90c847bea424c95c1caeb08d25603f56b32ceeeaa1c43d3376130d9",
+      "inner_patch": {
+        "filename": "ut-fr-win-v1.8.xdelta",
+        "size": 3874894,
+        "sha256": "5a4de9ccd88a1ad420e06bd4bccfe524e5229ca793389bc47a9be691d850cc14"
+      }
+    },
+    "linux_zip": {
+      "filename": "UT_FR_lin_V1.8.zip",
+      "size": 5969137,
+      "sha256": "c2700f8d831a8fb30710ff5a8c0a1147ae0d6d1bfb04d03007625701996430e1",
+      "inner_patch": {
+        "filename": "ut-fr-linux-v1.8.xdelta",
+        "size": 5745540,
+        "sha256": "83d50395e6b5bf1aabcf14813c8a66ca4c2d98689c06a55c5c76cd5074777f18"
+      }
+    },
+    "target_sha256": "4cb9837366083f895fd831be9ed6eced8b7ab7bfbdfd3f310b6e7f6119eddcec"
+  }
+}

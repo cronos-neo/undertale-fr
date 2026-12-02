@@ -1,0 +1,20 @@
+{
+  "id": "uty-fr",
+  "name": "Undertale Yellow",
+  "version": "0.5.0",
+  "author": "Arvix & Team UTY FR",
+  "date": "2026-07-12",
+  "format": "xdelta3",
+  "requires": "Undertale Yellow v1.1 (data.win) ou Pack Complet Autonome FR",
+  "includes": [
+    "Dialogues FR de toute l'aventure",
+    "Menus, objets, interfaces de combat et noms traduits"
+  ],
+  "artifacts": {
+    "windows_patch": {
+      "filename": "uty-fr-v0.5.0.xdelta",
+      "size": 56653766,
+      "sha256": "c227defe6d78994e3f1b9323a0c462a91906049bbf381930ca6964eeda23dfa3"
+    }
+  }
+}

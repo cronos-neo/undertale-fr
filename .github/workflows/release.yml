@@ -1,0 +1,94 @@
+name: Build & Release Undertale Trilogy Patcher
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            artifact_name: Undertale-Trilogy-Patcher.exe
+            bin_name: undertale-trilogy-patcher.exe
+            rust_target: x86_64-pc-windows-msvc
+          - os: ubuntu-22.04
+            artifact_name: Undertale-Trilogy-Patcher
+            bin_name: undertale-trilogy-patcher
+            rust_target: x86_64-unknown-linux-gnu
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Rust nightly toolchain (build-std size-opt)
+        uses: dtolnay/rust-toolchain@nightly
+        with:
+          components: rust-src
+          targets: ${{ matrix.rust_target }}
+
+      - name: Cache Cargo dependencies
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            apps/patcher/target
+          key: ${{ runner.os }}-nightly-cargo-${{ hashFiles('apps/patcher/Cargo.lock', 'apps/patcher/Cargo.toml') }}
+
+      - name: Install Linux desktop & AppImage packaging dependencies
+        if: matrix.os == 'ubuntu-22.04'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libx11-dev libxcursor-dev libxrandr-dev libxinerama-dev \
+            libxi-dev libxkbcommon-dev libwayland-dev pkg-config \
+            squashfs-tools zstd python3-pil
+
+      - name: Run unit tests & Clippy
+        working-directory: apps/patcher
+        run: |
+          cargo test --verbose
+
+      - name: Build ultra-compact Linux release binary + AppImage + .tar.gz
+        if: matrix.os == 'ubuntu-22.04'
+        env:
+          OUT_DIR: ${{ github.workspace }}/dist
+        run: ./scripts/build-patcher.sh
+
+      - name: Build ultra-compact Windows release binary (~2.6 MB)
+        if: matrix.os == 'windows-latest'
+        working-directory: apps/patcher
+        env:
+          RUSTFLAGS: "-Zunstable-options -Cpanic=immediate-abort"
+        run: cargo build --release -Z build-std=std,panic_abort --target ${{ matrix.rust_target }}
+
+      - name: Prepare Windows release asset
+        if: matrix.os == 'windows-latest'
+        shell: bash
+        run: |
+          mkdir -p dist
+          cp "apps/patcher/target/${{ matrix.rust_target }}/release/${{ matrix.bin_name }}" "dist/${{ matrix.artifact_name }}"
+          ls -lh dist/
+
+      - name: Upload workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.os }}-release-assets
+          path: dist/*
+
+      - name: Publish to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: dist/*

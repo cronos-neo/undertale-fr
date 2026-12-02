@@ -1,0 +1,35 @@
+[package]
+name = "undertale-trilogy-patcher"
+version = "1.0.0"
+edition = "2021"
+authors = ["Cronos, Anthan"]
+description = "Patcher officiel de traduction française pour la trilogie Undertale (Undertale, Undertale Yellow, Red & Yellow)"
+
+[dependencies]
+# GUI : rendu CPU pur via softbuffer (aucun GPU requis)
+egui = { version = "0.34", default-features = false }
+egui_software_backend = { path = "./crates/egui_software_backend", features = ["winit"] }
+winit = { version = "0.30", default-features = false, features = ["rwh_06", "x11", "wayland"] }
+
+# Intégrité, décompression et décodage léger (sans serde/tempfile)
+sha2 = "0.10"
+image-webp = "0.2"
+zip = { version = "2.2", default-features = false, features = ["deflate-flate2", "flate2"] }
+flate2 = { version = "1.0", default-features = false, features = ["rust_backend"] }
+lzma-sys = "0.1"
+
+[target.'cfg(windows)'.dependencies]
+minreq = { version = "2.11", features = ["https-native"] }
+rfd = { version = "0.14", default-features = false, features = ["common-controls-v6"] }
+winreg = "0.52"
+
+[build-dependencies]
+cc = "1.0"
+winres = "0.1"
+
+[profile.release]
+opt-level = "z"
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true

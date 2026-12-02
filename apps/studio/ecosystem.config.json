@@ -1,0 +1,20 @@
+{
+  "apps": [
+    {
+      "name": "studio",
+      "script": "./build/index.js",
+      "cwd": ".",
+      "env": {
+        "PORT": 3000,
+        "HOST": "127.0.0.1",
+        "ORIGIN": "https://undertale-fr.cronos.build",
+        "NODE_ENV": "production",
+        "DATA_ROOT": "/www/wwwroot/studio/content"
+      },
+      "instances": 1,
+      "autorestart": true,
+      "watch": false,
+      "max_memory_restart": "1G"
+    }
+  ]
+}

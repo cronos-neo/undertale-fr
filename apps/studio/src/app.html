@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr" class="dark">
+
+<head>
+	<meta charset="utf-8" />
+	<link rel="icon" href="%sveltekit.assets%/ico.webp" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Studio UTy — Traduction Collaborative</title>
+	<link rel="preload" href="%sveltekit.assets%/determination.otf" as="font" type="font/otf" crossorigin>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Outfit:wght@400;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+		integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
+		crossorigin="anonymous" referrerpolicy="no-referrer" />
+	<style>
+		@font-face {
+			font-family: 'Determination';
+			src: url('%sveltekit.assets%/determination.otf') format('opentype');
+			font-weight: 100 900;
+			font-style: normal;
+			font-display: swap;
+		}
+		.pixel-font {
+			font-family: 'Determination', 'Press Start 2P', monospace !important;
+			text-rendering: optimizeSpeed;
+			image-rendering: pixelated;
+			-webkit-font-smoothing: none;
+			-moz-osx-font-smoothing: unset;
+		}
+	</style>
+	%sveltekit.head%
+</head>
+
+<body data-sveltekit-preload-data="hover"
+	class="bg-black text-white m-0 p-0 h-screen w-screen overflow-hidden font-inter">
+	<div style="display: contents" class="h-full w-full">%sveltekit.body%</div>
+</body>
+
+</html>
