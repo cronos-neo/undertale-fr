@@ -70,16 +70,16 @@
 
 <table>
   <tr>
-    <td width="33%" align="center">
-      <img src="docs/images/patcher-library.webp" alt="Bibliothèque du Patcheur">
+    <td align="center">
+      <img src="docs/images/patcher-library.webp" alt="Bibliothèque du Patcheur" width="250">
       <br><sub><b>1. Bibliothèque</b></sub>
     </td>
-    <td width="33%" align="center">
-      <img src="docs/images/patcher-options.webp" alt="Options d'installation">
+    <td align="center">
+      <img src="docs/images/patcher-options.webp" alt="Options d'installation" width="250">
       <br><sub><b>2. Options &amp; dossier</b></sub>
     </td>
-    <td width="33%" align="center">
-      <img src="docs/images/patcher-success.webp" alt="Installation terminée">
+    <td align="center">
+      <img src="docs/images/patcher-success.webp" alt="Installation terminée" width="250">
       <br><sub><b>3. Jeu prêt</b></sub>
     </td>
   </tr>
@@ -91,11 +91,11 @@
 
 | Dossier | Rôle | Stack |
 | :--- | :--- | :--- |
-| [`apps/patcher/`](apps/patcher/) | Patcheur bureau multiplateforme (`xdelta3` intégré, architecture modulaire `engine/`) | Rust, `egui` logiciel, AppImage |
-| [`apps/web/`](apps/web/) | Portail web statique & mini-jeu *L'Ascenseur de Cronos* | SvelteKit 5 (`adapter-static`), Tailwind CSS v4, TypeScript |
-| [`apps/studio/`](apps/studio/) | Atelier collaboratif de traduction, validation Zod & relecture | SvelteKit 5 (`adapter-node`), Zod, SQLite |
-| [`patches/`](patches/) | Registre des patchs, versions et empreintes SHA-256 | JSON + [`patches/README.md`](patches/README.md) |
-| [`scripts/`](scripts/) | Scripts de build AppImage / web & déploiement | Bash |
+| [`apps/patcher/`](apps/patcher/) | Patcheur bureau multiplateforme (`xdelta3` intégré, architecture modulaire `engine/`) | <img src="https://img.shields.io/badge/Rust-000000?style=flat-square&logo=rust&logoColor=white" alt="Rust"> <img src="https://img.shields.io/badge/AppImage-FCC624?style=flat-square&logo=linux&logoColor=black" alt="Linux"> |
+| [`apps/web/`](apps/web/) | Portail web statique & mini-jeu *L'Ascenseur de Cronos* | <img src="https://img.shields.io/badge/SvelteKit-FF3E00?style=flat-square&logo=svelte&logoColor=white" alt="SvelteKit"> <img src="https://img.shields.io/badge/Tailwind%20v4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind"> <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript"> |
+| [`apps/studio/`](apps/studio/) | Atelier collaboratif de traduction, validation Zod & relecture | <img src="https://img.shields.io/badge/SvelteKit-FF3E00?style=flat-square&logo=svelte&logoColor=white" alt="SvelteKit"> <img src="https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white" alt="SQLite"> <img src="https://img.shields.io/badge/Zod-3E67B1?style=flat-square&logo=zod&logoColor=white" alt="Zod"> |
+| [`patches/`](patches/) | Registre des patchs, versions et empreintes SHA-256 | <img src="https://img.shields.io/badge/JSON-000000?style=flat-square&logo=json&logoColor=white" alt="JSON"> [`patches/README.md`](patches/README.md) |
+| [`scripts/`](scripts/) | Scripts de build AppImage / web & déploiement | <img src="https://img.shields.io/badge/Bash-4EAA25?style=flat-square&logo=gnubash&logoColor=white" alt="Bash"> |
 
 > **Documentation technique** : [`DOCUMENTATION.md`](./DOCUMENTATION.md) · **Catalogue des patchs** : [`patches/README.md`](./patches/README.md) · **Support** : [**FAQ**](https://undertale-fr.cronos.build/faq) · [**Discord**](https://discord.gg/gtVB9WVuWA)
 

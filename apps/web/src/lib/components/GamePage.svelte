@@ -2,7 +2,7 @@
   import { onMount } from 'svelte';
   import PixelHeartSvg from './PixelHeartSvg.svelte';
   import InstallModal from './InstallModal.svelte';
-  import { copyText, detectOS, type TargetOS } from '$lib/utils/os';
+  import { copyText, detectOSInfo, type TargetOS } from '$lib/utils/os';
 
   interface Props {
     gameKey: 'uty' | 'ry';
@@ -25,12 +25,17 @@
   }
 
   let props: Props = $props();
-  let os = $state<TargetOS>('linux');
+  let os = $state<TargetOS>('windows');
+  let osDetected = $state(false);
+  let osLabel = $state('Windows 10 / 11');
   let modalOpen = $state(false);
   let copied = $state(false);
 
   onMount(() => {
-    os = detectOS();
+    const info = detectOSInfo();
+    os = info.os;
+    osDetected = info.detected;
+    osLabel = info.label;
     if (window.location.hash === '#install-guide') modalOpen = true;
   });
 
@@ -81,23 +86,26 @@
   <section class="bg-[#121216] border border-[#282834] rounded-md overflow-hidden mb-12 shadow-xl" id="install-guide">
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-5 sm:px-8 py-5 bg-[#0e0e14] border-b border-[#282834]">
       <div>
-        <h2 class="text-xl sm:text-2xl text-white tracking-wide">Téléchargements &amp; Versions</h2>
-        <p class="text-sm text-[#6c6c78]">Sélectionnez votre système d'exploitation :</p>
+        <h2 class="text-xl sm:text-2xl text-white tracking-wide">Téléchargements &amp; Installation</h2>
+        <p class="text-sm text-[#a0a0ab] flex items-center gap-2 mt-1">
+          <span class="inline-block w-2 h-2 rounded-full {osDetected ? 'bg-emerald-400' : 'bg-amber-400'}"></span>
+          <span>{osDetected ? 'Machine détectée :' : 'Par défaut :'} <strong class="text-white">{osLabel}</strong></span>
+        </p>
       </div>
       <div class="inline-flex items-center bg-[#07070a] border border-[#282834] rounded p-1 gap-1 self-start sm:self-auto" role="tablist">
         <button
           type="button"
-          class="px-4 py-2 rounded-sm text-sm sm:text-base cursor-pointer transition-colors {isLinux ? 'bg-white text-black font-semibold' : 'text-[#6c6c78] hover:text-white'}"
-          onclick={() => (os = 'linux')}
-        >
-          Linux &amp; Steam Deck
-        </button>
-        <button
-          type="button"
-          class="px-4 py-2 rounded-sm text-sm sm:text-base cursor-pointer transition-colors {!isLinux ? 'bg-white text-black font-semibold' : 'text-[#6c6c78] hover:text-white'}"
+          class="px-4 py-2 rounded-sm text-sm sm:text-base cursor-pointer transition-colors {!isLinux ? 'bg-[#fbbf24] text-[#09090b] font-bold' : 'text-[#a0a0ab] hover:text-white'}"
           onclick={() => (os = 'windows')}
         >
           Windows 10 / 11
+        </button>
+        <button
+          type="button"
+          class="px-4 py-2 rounded-sm text-sm sm:text-base cursor-pointer transition-colors {isLinux ? 'bg-[#fbbf24] text-[#09090b] font-bold' : 'text-[#a0a0ab] hover:text-white'}"
+          onclick={() => (os = 'linux')}
+        >
+          Linux &amp; Steam Deck
         </button>
       </div>
     </div>
@@ -106,12 +114,12 @@
       <div class="bg-[#121216] hover:bg-[#14141c] p-6 sm:p-8 flex flex-col justify-between gap-6 transition-colors">
         <div class="flex flex-col gap-2">
           <div class="flex items-center justify-between gap-3">
-            <span class="text-xs sm:text-sm uppercase tracking-wider text-[#fbbf24]">Formule Autonome</span>
-            <span class="text-xs sm:text-sm text-[#6c6c78] border border-[#1e1e26] px-2 py-0.5 rounded-xs bg-[#0c0c10]">Prêt à jouer</span>
+            <span class="text-xs sm:text-sm uppercase tracking-wider text-[#fbbf24]">Option 1 · Aucun jeu requis</span>
+            <span class="text-xs sm:text-sm text-[#a0a0ab] border border-[#1e1e26] px-2 py-0.5 rounded-xs bg-[#0c0c10]">{isLinux ? 'Linux / Steam Deck' : 'Windows 10 / 11'}</span>
           </div>
-          <h3 class="text-xl sm:text-2xl font-semibold text-white">Jeu Complet Intégral</h3>
+          <h3 class="text-xl sm:text-2xl font-semibold text-white">Jeu Complet Prêt à Jouer</h3>
           <p class="text-base text-[#a0a0ab] leading-relaxed">
-            Version complète prête à jouer avec traduction française incluse ({isLinux ? 'Linux / Steam Deck' : 'Windows 10 / 11'} · {repackSize}).
+            Vous n'avez pas le jeu d'origine ? Téléchargez directement l'archive complète en français ({repackSize}).
           </p>
         </div>
         <a
@@ -119,7 +127,7 @@
           download
           class="w-full flex items-center justify-between gap-3 px-5 py-3.5 rounded bg-[#fbbf24] hover:bg-[#f59e0b] border border-[#d97706] text-[#111116] font-bold text-base sm:text-lg shadow-[0_4px_0_#b45309] active:translate-y-0.5 transition"
         >
-          <span class="inline-flex items-center gap-2.5"><PixelHeartSvg size={16} /><span>Télécharger le Jeu Complet</span></span>
+          <span class="inline-flex items-center gap-2.5"><PixelHeartSvg size={16} /><span>Jeu Complet ({isLinux ? 'Linux' : 'Windows'})</span></span>
           <span class="text-xs px-2 py-0.5 rounded-xs bg-black/85 text-[#fbbf24]">.ZIP · {repackSize}</span>
         </a>
       </div>
@@ -127,7 +135,7 @@
       <div class="bg-[#121216] hover:bg-[#14141c] p-6 sm:p-8 flex flex-col justify-between gap-6 transition-colors">
         <div class="flex flex-col gap-2">
           <div class="flex items-center justify-between gap-3">
-            <span class="text-xs sm:text-sm uppercase tracking-wider text-[#fbbf24]">Mise à Jour de Fichiers</span>
+            <span class="text-xs sm:text-sm uppercase tracking-wider text-sky-400">Option 2 · Vous avez déjà le jeu</span>
             <span class="text-xs sm:text-sm text-[#6c6c78] border border-[#1e1e26] px-2 py-0.5 rounded-xs bg-[#0c0c10]">Steam / DRM-Free</span>
           </div>
           <h3 class="text-xl sm:text-2xl font-semibold text-white">Patcheur Automatique</h3>

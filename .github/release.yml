@@ -1,0 +1,13 @@
+changelog:
+  categories:
+    - title: "Nouveautés"
+      labels:
+        - enhancement
+        - feature
+    - title: "Correctifs"
+      labels:
+        - bug
+        - fix
+    - title: "Maintenance & Optimisations"
+      labels:
+        - "*"

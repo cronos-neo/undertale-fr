@@ -16,6 +16,14 @@
     const p = page.url.pathname.replace(/\.html$/, '') || '/';
     return href === '/' ? p === '/' || p === '/index' : p === href;
   }
+
+  $effect(() => {
+    if (typeof document === 'undefined') return;
+    document.documentElement.style.overflow = mobileOpen ? 'hidden' : '';
+    return () => {
+      document.documentElement.style.overflow = '';
+    };
+  });
 </script>
 
 <svelte:window onkeydown={(e) => e.key === 'Escape' && mobileOpen && (mobileOpen = false)} />

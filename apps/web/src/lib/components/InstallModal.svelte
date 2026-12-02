@@ -19,6 +19,11 @@
 
   $effect(() => {
     if (open) stepIdx = 0;
+    if (typeof document === 'undefined') return;
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+    return () => {
+      document.documentElement.style.overflow = '';
+    };
   });
 </script>
 

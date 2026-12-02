@@ -15,6 +15,14 @@
     const unlocked = (codexStore.state.unlocked[item.name] || 0) > 0;
     return filter === 'all' || (filter === 'unlocked' && unlocked) || item.tier.id === filter;
   }
+
+  $effect(() => {
+    if (typeof document === 'undefined') return;
+    document.documentElement.style.overflow = codexStore.modalOpen ? 'hidden' : '';
+    return () => {
+      document.documentElement.style.overflow = '';
+    };
+  });
 </script>
 
 <svelte:window onkeydown={(e) => { if (codexStore.modalOpen && e.key === 'Escape') codexStore.modalOpen = false; }} />

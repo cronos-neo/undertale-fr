@@ -54,10 +54,9 @@ jobs:
             libxi-dev libxkbcommon-dev libwayland-dev pkg-config \
             squashfs-tools zstd python3-pil
 
-      - name: Run unit tests & Clippy
+      - name: Run unit tests
         working-directory: apps/patcher
-        run: |
-          cargo test --verbose
+        run: cargo test --verbose
 
       - name: Build ultra-compact Linux release binary + AppImage + .tar.gz
         if: matrix.os == 'ubuntu-22.04'
@@ -86,9 +85,53 @@ jobs:
           name: ${{ matrix.os }}-release-assets
           path: dist/*
 
-      - name: Publish to GitHub Release
-        if: startsWith(github.ref, 'refs/tags/v')
+  release:
+    name: Publish GitHub Release
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Download all build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: Generate structured French release notes & SHA-256 checksums
+        run: |
+          VERSION="${GITHUB_REF_NAME}"
+          {
+            echo "## Undertale FR — Patcheur Trilogie (${VERSION})"
+            echo ""
+            echo "Patcheur bureau multiplateforme écrit en **Rust** pour appliquer la traduction française d'**Undertale**, **Undertale Yellow** et **Undertale Red & Yellow** sans altérer vos sauvegardes ni les icônes d'origine."
+            echo ""
+            echo "### Téléchargements"
+            echo ""
+            echo "| Plateforme | Fichier recommandé | Usage |"
+            echo "| :--- | :--- | :--- |"
+            echo "| **Windows 10 / 11 (64-bit)** | \`Undertale-Trilogy-Patcher.exe\` | Exécutable autonome — double-cliquez pour lancer |"
+            echo "| **Linux & Steam Deck** | \`Undertale-Trilogy-Patcher.AppImage\` | AppImage portable avec icône intégrée |"
+            echo "| **Linux (archive)** | \`Undertale-Trilogy-Patcher-Linux.tar.gz\` | Binaire natif avec permission \`+x\` déjà appliquée |"
+            echo ""
+            echo "### Installation rapide"
+            echo ""
+            echo "- **Windows** : téléchargez \`Undertale-Trilogy-Patcher.exe\`. Si Windows SmartScreen apparaît, cliquez sur **« Informations complémentaires »** → **« Exécuter quand même »**."
+            echo "- **Linux / Steam Deck** : téléchargez l'**AppImage** (autorisez l'exécution dans les propriétés ou lancez \`chmod +x Undertale-Trilogy-Patcher.AppImage && ./Undertale-Trilogy-Patcher.AppImage\`)."
+            echo ""
+            echo "### Vérification d'intégrité (SHA-256)"
+            echo ""
+            echo "\`\`\`text"
+            (cd release-assets && sha256sum *)
+            echo "\`\`\`"
+            echo ""
+            echo "---"
+            echo "🌐 **Portail officiel** : [undertale-fr.cronos.build/telechargement](https://undertale-fr.cronos.build/telechargement) · 💬 **Support** : [Discord](https://discord.gg/gtVB9WVuWA)"
+          } > release_notes.md
+
+      - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
+          name: "Undertale FR — Patcheur ${{ github.ref_name }}"
+          body_path: release_notes.md
           generate_release_notes: true
-          files: dist/*
+          files: release-assets/*
